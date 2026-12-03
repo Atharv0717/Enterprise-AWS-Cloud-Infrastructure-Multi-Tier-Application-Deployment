@@ -6,7 +6,7 @@ Production-style, highly available 3-tier deployment on AWS (region **ap-south-1
 
 ## Architecture
 
-![Architecture](architecture/architecture.png)
+![Architecture](architecture/AWS_Company_Vault_3-Tier_Architecture.png)
 
 | Layer | Resources |
 |---|---|
