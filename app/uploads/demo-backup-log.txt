@@ -1,0 +1,5 @@
+DEMO BACKUP LOG
+
+Placeholder backup log for application testing.
+
+This is fictional sample data for development only.

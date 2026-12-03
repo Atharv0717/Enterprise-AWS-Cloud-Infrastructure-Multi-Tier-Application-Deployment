@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management</title>
+  <meta name="description" content="Add, find and update employees. Responsive dashboard with a live 3D team map.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Employee Management home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Employee Management</span>
+    </a>
+    <nav class="admin-nav"><a class="btn btn-ghost" href="/documents.html">Document vault</a><a class="btn btn-ghost" href="/payroll.html">Payroll & PF</a><span class="role-chip">ADMIN</span><button class="btn btn-primary" id="addBtn" type="button">Add employee</button><button class="btn btn-ghost" type="button" onclick="window.logoutApp()">Sign out</button></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Administrator dashboard</h1>
+      <p class="lead">Full company view: manage employees, review documents, and inspect monthly/yearly salary and PF estimates. Employee access is restricted to their own profile and documents.</p>
+
+      <div class="stats" id="stats">
+        <div class="stat tilt"><span class="stat-value" id="statTotal">0</span><span class="stat-label">Employees</span></div>
+        <div class="stat tilt"><span class="stat-value" id="statDepts">0</span><span class="stat-label">Departments</span></div>
+        <div class="stat tilt"><span class="stat-value" id="statAvg">0</span><span class="stat-label">Average salary</span></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Find employees">
+      <label class="field grow">
+        <span class="sr-only">Search employees</span>
+        <input type="search" id="search" placeholder="Search by name, email or job title" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="sr-only">Filter by department</span>
+        <select id="deptFilter"><option value="">All departments</option></select>
+      </label>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <section class="grid" id="grid" aria-label="Employees"></section>
+
+    <div class="empty" id="empty" hidden>
+      <h2>No employees found</h2>
+      <p>Try a different search, or add a new employee.</p>
+      <button class="btn btn-primary" type="button" id="emptyAdd">Add employee</button>
+    </div>
+  </main>
+
+  <footer class="footer">Built with Spring Boot, Maven and Three.js</footer>
+
+  <!-- Add / edit form -->
+  <dialog id="formDialog" aria-labelledby="formTitle">
+    <form id="empForm" novalidate>
+      <h2 id="formTitle">Add employee</h2>
+      <input type="hidden" id="empId">
+
+      <div class="row">
+        <label class="field">First name
+          <input name="firstName" required maxlength="60" autocomplete="off">
+          <small class="err" data-for="firstName"></small>
+        </label>
+        <label class="field">Last name
+          <input name="lastName" required maxlength="60" autocomplete="off">
+          <small class="err" data-for="lastName"></small>
+        </label>
+      </div>
+
+      <label class="field">Email
+        <input name="email" type="email" required autocomplete="off">
+        <small class="err" data-for="email"></small>
+      </label>
+
+      <div class="row">
+        <label class="field">Department
+          <input name="department" list="deptList" required autocomplete="off">
+          <datalist id="deptList">
+            <option value="Engineering"><option value="Human Resources"><option value="Finance">
+            <option value="Sales"><option value="Design"><option value="Support"><option value="Operations">
+          </datalist>
+          <small class="err" data-for="department"></small>
+        </label>
+        <label class="field">Job title
+          <input name="jobTitle" required autocomplete="off">
+          <small class="err" data-for="jobTitle"></small>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="field">Salary (INR per year)
+          <input name="salary" type="number" min="0" step="1000" required inputmode="numeric">
+          <small class="err" data-for="salary"></small>
+        </label>
+        <label class="field">Joining date
+          <input name="joinDate" type="date" required>
+          <small class="err" data-for="joinDate"></small>
+        </label>
+      </div>
+
+      <p class="form-error" id="formError" role="alert"></p>
+
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="cancelBtn">Cancel</button>
+        <button class="btn btn-primary" type="submit" id="saveBtn">Save employee</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirmation -->
+  <dialog id="deleteDialog" aria-labelledby="deleteTitle">
+    <div class="confirm">
+      <h2 id="deleteTitle">Delete employee?</h2>
+      <p id="deleteText"></p>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="deleteCancel">Keep employee</button>
+        <button class="btn btn-danger" type="button" id="deleteConfirm">Delete employee</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

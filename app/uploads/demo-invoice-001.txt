@@ -1,0 +1,5 @@
+DEMO INVOICE
+
+Fictional invoice sample for Company Vault testing.
+
+This is fictional sample data for development only.

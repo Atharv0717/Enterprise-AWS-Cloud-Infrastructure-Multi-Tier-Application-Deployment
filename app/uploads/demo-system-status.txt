@@ -1,0 +1,5 @@
+DEMO SYSTEM STATUS
+
+Placeholder system status file for testing.
+
+This is fictional sample data for development only.

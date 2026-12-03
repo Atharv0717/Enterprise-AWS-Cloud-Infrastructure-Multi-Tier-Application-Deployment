@@ -1,0 +1,5 @@
+DEMO PAYSLIP FEBRUARY
+
+Fictional payslip placeholder. Contains no real salary or bank details.
+
+This is fictional sample data for development only.

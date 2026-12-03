@@ -1,0 +1,5 @@
+DEMO PROJECT NOTES
+
+Sample project notes for the Company Vault demo.
+
+This is fictional sample data for development only.
